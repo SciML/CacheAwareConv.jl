@@ -72,8 +72,6 @@ end
 # Replace element `i` of a tuple.
 @inline _settuple(t::NTuple{S, Int}, v::Int, i::Int) where {S} = ntuple(j -> j == i ? v : t[j], Val(S))
 
-const SIMD_MIN_ITEMS_PER_THREAD = 1
-
 _sz(::Type{Tc}) where {Tc} = isbitstype(Tc) ? sizeof(Tc) : 2 * sizeof(Int)
 
 function _packed_extents(g::ConvGeometry{N, S}, tile::NTuple{S, Int}, V::Int, flat::Bool = false) where {N, S}
